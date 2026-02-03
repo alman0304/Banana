@@ -1,0 +1,620 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Banana 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Animation */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .heart 
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(233, 69, 96, 0.2) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: #e94560;
+            text-shadow: 0 0 30px rgba(233, 69, 96, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 30px rgba(233, 69, 96, 0.5); }
+            to { text-shadow: 0 0 50px rgba(233, 69, 96, 0.8), 0 0 70px rgba(233, 69, 96, 0.6); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #eaeaea;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 2s ease-in 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .play-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #e94560, #ff6b6b);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .play-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.6);
+        }
+
+        /* Photo Gallery */
+        .gallery-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            color: #e94560;
+            margin-bottom: 50px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.6s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .photo-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 30px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover .photo-overlay {
+            transform: translateY(0);
+        }
+
+        .photo-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        /* Letter Section */
+        .letter-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1) 0%, rgba(15, 52, 96, 0.1) 100%);
+            position: relative;
+        }
+
+        .letter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-container::before {
+            content: '💌';
+            position: absolute;
+            top: -30px;
+            right: 30px;
+            font-size: 100px;
+            opacity: 0.1;
+        }
+
+        .letter-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e94560;
+            margin-bottom: 30px;
+        }
+
+        .letter-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #eaeaea;
+            white-space: pre-line;
+        }
+
+        .highlight {
+            color: #e94560;
+            font-weight: 600;
+        }
+
+        /* Proposal Section */
+        .proposal-section {
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, rgba(233, 69, 96, 0.15) 0%, transparent 70%);
+        }
+
+        .proposal-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease;
+        }
+
+        .proposal-text.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .valentine-question {
+            font-size: 3rem;
+            color: #e94560;
+            margin: 40px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #e94560, #ff6b6b);
+            color: white;
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.6);
+        }
+
+        .btn-no {
+            background: transparent;
+            color: #888;
+            border: 2px solid #444;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            animation: runAway 0.5s ease;
+        }
+
+        @keyframes runAway {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(50px, -50px); }
+            50% { transform: translate(-50px, 50px); }
+            75% { transform: translate(50px, 50px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Response Message */
+        .response-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            z-index: 2000;
+            border: 2px solid #e94560;
+            box-shadow: 0 0 100px rgba(233, 69, 96, 0.5);
+        }
+
+        .response-message h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #e94560;
+            margin-bottom: 20px;
+        }
+
+        .response-message p {
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .close-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: #e94560;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e94560;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .music-control.playing {
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            .proposal-text { font-size: 2.5rem; }
+            .valentine-question { font-size: 2rem; }
+            .letter-container { padding: 30px; }
+            .photo-card img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>For My Banana 🍌</h1>
+        <p>A little something for my favorite person...</p>
+        <button class="play-btn" onclick="startJourney()">Start Our Journey 💖</button>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="gallery-section">
+        <h2 class="section-title">Our Beautiful Moments</h2>
+        <div class="photo-grid" id="photoGrid">
+            <!-- Photos will be inserted here -->
+        </div>
+    </section>
+
+    <!-- Love Letter -->
+    <section class="letter-section">
+        <div class="letter-container">
+            <h2 class="letter-header">Dear Banana,</h2>
+            <div class="letter-text" id="typewriter-text"></div>
+        </div>
+    </section>
+
+    <!-- Proposal -->
+    <section class="proposal-section">
+        <h2 class="proposal-text" id="proposalText">Sooo Ms. Sahana.....</h2>
+        <h1 class="valentine-question" id="valentineQuestion">WILL YOU BE MY VALENTINE?? 🖤🌹</h1>
+        <div class="buttons" id="buttons" style="display: none;">
+            <button class="btn btn-yes" onclick="sayYes()">YES! 💕</button>
+            <button class="btn btn-no" onmouseover="moveButton(this)">No 😢</button>
+        </div>
+    </section>
+
+    <!-- Response Message -->
+    <div class="response-message" id="responseMessage">
+        <h2>Yay! 🎉</h2>
+        <p>You've made me the happiest person alive!<br>I love you so much, my Banana! 🍌💖</p>
+        <button class="close-btn" onclick="closeMessage()">Close</button>
+    </div>
+
+    <!-- Music Control -->
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <!-- Replace with your actual audio file URL or use a reliable CDN -->
+        <source src="proposal.mp3" type="audio/mpeg">
+        <!-- Note: For Elvis Presley's "Can't Help Falling in Love", you'll need to use your own licensed audio file -->
+    </audio>
+
+    <script>
+        // Photo data - Replace these with your actual photo paths
+        const photos = [
+            { src: 'photo1.jpg', caption: 'What makes me happy? You. 💕' },
+            { src: 'photo2.jpg', caption: 'My safe place 🏠' },
+            { src: 'photo3.jpg', caption: 'That smile I fell for 😊' },
+            { src: 'photo4.jpg', caption: 'Late night talks with you 🌙' },
+            { src: 'photo5.jpg', caption: 'Walking through life together 👥' },
+            { src: 'photo6.jpg', caption: 'My favorite view 🌅' },
+            { src: 'photo7.jpg', caption: 'College days with you 📚' },
+            { src: 'photo8.jpg', caption: 'Holding your hand forever 🤝' }
+        ];
+
+        const proposalContent = `When I came to college, love wasn't something I was looking for and I thought it would take time or maybe never happen at all but somehow without planning it, without even realizing when it began, you became someone my heart chose on its own.
+
+From the very first day I don't know why but being with you felt natural like we didn't even build that comfort that connection slowly it was just there and that connection and comfort only grew stronger with time.
+
+I enjoyed spending time with you and somewhere along the way you stopped being just a part of my days and became a part of me too banana. I just love you so much banananaaa and I want you to be my Valentine because you're the one who makes me happy, you're the one I think of when I'm sad, you're the one who feels like comfort to me, my home, my banana.
+
+Also see I won't promise you perfection because obviously I'm not perfect, no one is but what I can promise is honesty, loyalty, and love that'll choose you even when no one does.`;
+
+        let musicPlaying = false;
+        let typewriterIndex = 0;
+
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['💖', '💕', '💗', '💝', '💘'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }, 300);
+        }
+
+        // Initialize
+        window.onload = () => {
+            createHearts();
+            renderPhotos();
+            setupScrollAnimations();
+        };
+
+        function renderPhotos() {
+            const grid = document.getElementById('photoGrid');
+            photos.forEach((photo, index) => {
+                const card = document.createElement('div');
+                card.className = 'photo-card';
+                card.innerHTML = `
+                    <img src="${photo.src}" alt="Memory ${index + 1}" onerror="this.src='https://via.placeholder.com/400x400/e94560/ffffff?text=Our+Memory'">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">${photo.caption}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.photo-card').forEach(card => observer.observe(card));
+        }
+
+        function startJourney() {
+            document.querySelector('.gallery-section').scrollIntoView({ behavior: 'smooth' });
+            if (!musicPlaying) toggleMusic();
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            
+            if (musicPlaying) {
+                music.pause();
+                btn.classList.remove('playing');
+                btn.textContent = '🎵';
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                btn.classList.add('playing');
+                btn.textContent = '💿';
+            }
+            musicPlaying = !musicPlaying;
+        }
+
+        // Typewriter effect for letter
+        const letterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && typewriterIndex === 0) {
+                    typeWriter();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        letterObserver.observe(document.querySelector('.letter-container'));
+
+        function typeWriter() {
+            const element = document.getElementById('typewriter-text');
+            const text = proposalContent;
+            
+            if (typewriterIndex < text.length) {
+                element.innerHTML += text.charAt(typewriterIndex) === '\n' ? '<br>' : text.charAt(typewriterIndex);
+                typewriterIndex++;
+                setTimeout(typeWriter, 30);
+            } else {
+                // Show proposal after letter is done
+                setTimeout(showProposal, 1000);
+            }
+        }
+
+        function showProposal() {
+            document.querySelector('.proposal-section').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('proposalText').classList.add('show');
+                setTimeout(() => {
+                    document.getElementById('buttons').style.display = 'flex';
+                }, 1500);
+            }, 800);
+        }
+
+        function moveButton(btn) {
+            const x = (Math.random() - 0.5) * 300;
+            const y = (Math.random() - 0.5) * 300;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function sayYes() {
+            // Create celebration effect
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.style.position = 'fixed';
+                    heart.innerHTML = '🎉';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '50%';
+                    heart.style.fontSize = '30px';
+                    heart.style.zIndex = '3000';
+                    heart.style.animation = 'float 2s ease-out forwards';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 50);
+            }
+            
+            document.getElementById('responseMessage').style.display = 'block';
+        }
+
+        function closeMessage() {
+            document.getElementById('responseMessage').style.display = 'none';
+        }
+
+        // Auto-play music on first interaction
+        document.addEventListener('click', function initAudio() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused && !musicPlaying) {
+                toggleMusic();
+            }
+            document.removeEventListener('click', initAudio);
+        }, { once: true });
+    </script>
+</body>
+</html>
